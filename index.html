@@ -49,6 +49,7 @@ select,input[type=search]{padding:8px;border:1px solid var(--line);border-radius
 @media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr)}.fside{grid-column:1/-1;grid-row:1;position:static}.layout>aside:first-child{grid-row:2}.layout .body{grid-row:2}.fside .filters{grid-template-columns:minmax(150px,300px) minmax(150px,220px)}.fside .yrs{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}}
 @media(max-width:720px){.layout{grid-template-columns:1fr;gap:10px}.layout>aside:first-child,.layout .body,.fside{grid-row:auto;grid-column:auto}.fside{order:1}.layout>aside:first-child{order:0}.layout .body{order:2}.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:static;margin-bottom:4px}.chips .chipc{width:100%;min-width:0;padding:7px 2px;font-size:12px;line-height:1.1;text-align:center;border-radius:8px;white-space:nowrap}.chipc .full{display:none}.chipc .short{display:inline}}
 .chipc{border:1px solid color-mix(in srgb,var(--c,var(--accent)) 65%,transparent);color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 8%,transparent);padding:5px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.chips .chipc:not(.on){--c:var(--ink);border-color:var(--line);color:var(--ink);background:var(--card)}.chips .chipc.on{--c:var(--accent)}.chipc .cd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}.chipc.on .cd{box-shadow:0 0 0 2px #0f1115}
 .chipc:hover{background:color-mix(in srgb,var(--c,var(--accent)) 20%,transparent)}
 .chipc.on{background:var(--c,var(--accent));color:#0f1115;font-weight:600}
 .chipc.all{--c:var(--ink)}.chipc.all.on{color:var(--bg)}
@@ -131,7 +132,7 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
 function chipBar(host, cats, onChange){
   const sel=new Set();
   host.className="chips";
-  host.innerHTML=`<button class="chipc all on" data-k=""><span class="full">All types</span><span class="short">All</span></button>`+cats.map(k=>`<button class="chipc" data-k="${k}" style="--c:var(--c-${k})"><span class="full">${esc(CATS[k])}</span><span class="short">${esc(SHORT[k])}</span></button>`).join("");
+  host.innerHTML=`<button class="chipc all on" data-k=""><span class="full">All types</span><span class="short">All</span></button>`+cats.map(k=>`<button class="chipc" data-k="${k}"><i class="cd" style="background:var(--c-${k})"></i><span class="full">${esc(CATS[k])}</span><span class="short">${esc(SHORT[k])}</span></button>`).join("");
   host.onclick=e=>{
     const b=e.target.closest("button");if(!b)return;
     const k=b.dataset.k;
